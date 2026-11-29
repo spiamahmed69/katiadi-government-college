@@ -68,7 +68,7 @@ export default function Header() {
         <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link href="/" className="flex min-w-0 items-center gap-3">
             <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-[#1d4ed8] bg-white sm:h-14 sm:w-14">
-              <Image src="/emblem.jpg" alt="কটিয়াদী সরকারি কলেজের প্রতীক" fill className="object-cover" />
+              <Image src="/emblem.jpg" alt="কটিয়াদী সরকারি কলেজের প্রতীক" fill sizes="56px" className="object-cover" />
             </span>
             <span className="min-w-0">
               <span className="block truncate text-lg font-extrabold leading-tight text-[#1d4ed8] sm:text-2xl">
@@ -80,13 +80,13 @@ export default function Header() {
             </span>
           </Link>
           <div className="hidden items-center gap-2 md:flex">
-            <Link href="/admission" className="rounded-full bg-[#0ea5e9] px-4 py-2 text-sm font-bold text-white transition hover:brightness-110">
+            <Link href="/admission" className="rounded-full bg-[#0284c7] px-4 py-2 text-sm font-bold text-white transition hover:brightness-110">
               ভর্তি
             </Link>
-            <Link href="/events" className="rounded-full bg-[#ef4444] px-4 py-2 text-sm font-bold text-white transition hover:brightness-110">
+            <Link href="/events" className="rounded-full bg-[#dc2626] px-4 py-2 text-sm font-bold text-white transition hover:brightness-110">
               Career Corner
             </Link>
-            <Link href="/login" className="rounded-full bg-[#10b981] px-4 py-2 text-sm font-bold text-white transition hover:brightness-110">
+            <Link href="/login" className="rounded-full bg-[#047857] px-4 py-2 text-sm font-bold text-white transition hover:brightness-110">
               লগইন
             </Link>
           </div>
@@ -163,9 +163,9 @@ export default function Header() {
               </div>
             ))}
             <div className="mt-3 flex gap-2 border-t border-white/20 pt-3">
-              <Link href="/admission" onClick={() => setOpen(false)} className="flex-1 rounded-full bg-[#0ea5e9] px-3 py-2 text-center text-sm font-bold text-white">ভর্তি</Link>
-              <Link href="/events" onClick={() => setOpen(false)} className="flex-1 rounded-full bg-[#ef4444] px-3 py-2 text-center text-sm font-bold text-white">Career Corner</Link>
-              <Link href="/login" onClick={() => setOpen(false)} className="flex-1 rounded-full bg-[#10b981] px-3 py-2 text-center text-sm font-bold text-white">লগইন</Link>
+              <Link href="/admission" onClick={() => setOpen(false)} className="flex-1 rounded-full bg-[#0284c7] px-3 py-2 text-center text-sm font-bold text-white">ভর্তি</Link>
+              <Link href="/events" onClick={() => setOpen(false)} className="flex-1 rounded-full bg-[#dc2626] px-3 py-2 text-center text-sm font-bold text-white">Career Corner</Link>
+              <Link href="/login" onClick={() => setOpen(false)} className="flex-1 rounded-full bg-[#047857] px-3 py-2 text-center text-sm font-bold text-white">লগইন</Link>
             </div>
           </div>
         )}
@@ -173,7 +173,7 @@ export default function Header() {
         {/* Notice ticker */}
         <div className="border-b border-[#e2e8f0] bg-white">
           <div className="mx-auto flex max-w-[1280px] items-center gap-3 px-4 py-2 sm:px-6">
-            <span className="shrink-0 rounded-full bg-[#0f8a5f] px-3 py-1 text-[11px] font-extrabold tracking-wide text-white">
+            <span className="shrink-0 rounded-full bg-[#047857] px-3 py-1 text-[11px] font-extrabold tracking-wide text-white">
               LATEST NOTICE
             </span>
             <div className="relative min-w-0 flex-1 overflow-hidden">
@@ -181,7 +181,7 @@ export default function Header() {
                 {[0, 1].map((n) => (
                   <span key={n} className="flex items-center">
                     {NOTICES.map((nt) => (
-                      <Link key={n + nt.slug} href={`/notices/${nt.slug}`} className="mx-6 text-sm font-medium text-[#0b2447] hover:text-[#1d4ed8]">
+                      <Link key={n + nt.slug} href={`/notices/${nt.slug}`} className="mx-6 inline-block py-1.5 text-sm font-medium text-[#0b2447] hover:text-[#1d4ed8]">
                         {nt.title}
                       </Link>
                     ))}
@@ -189,7 +189,7 @@ export default function Header() {
                 ))}
               </div>
             </div>
-            <Link href="/notices" className="hidden shrink-0 rounded-full bg-[#f59e0b] px-4 py-1.5 text-xs font-bold text-[#0b2447] transition hover:brightness-105 sm:block">
+            <Link href="/notices" className="hidden shrink-0 rounded-full bg-[#f59e0b] px-4 py-2.5 text-xs font-bold text-[#0b2447] transition hover:brightness-105 sm:block">
               View All Notices
             </Link>
           </div>
