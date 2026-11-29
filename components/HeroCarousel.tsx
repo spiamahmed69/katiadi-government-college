@@ -1,18 +1,37 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { HERO_SLIDES } from "@/lib/site";
 
 export default function HeroCarousel() {
   const [idx, setIdx] = useState(0);
+  // Keep the previous slide's image mounted during the fade so the
+  // crossfade still works, but never load all 5 hero images at once.
+  const [prev, setPrev] = useState<number | null>(null);
   const total = HERO_SLIDES.length;
 
+  const go = useCallback(
+    (n: number) => {
+      const next = ((n % total) + total) % total;
+      if (next !== idx) setPrev(idx);
+      setIdx(next);
+    },
+    [idx, total]
+  );
+
   useEffect(() => {
-    const t = setInterval(() => setIdx((i) => (i + 1) % total), 6000);
+    const t = setInterval(() => go(idx + 1), 6000);
     return () => clearInterval(t);
-  }, [total]);
+  }, [idx, go]);
+
+  // Drop the previous slide's image shortly after the fade finishes.
+  useEffect(() => {
+    if (prev === null) return;
+    const t = setTimeout(() => setPrev(null), 800);
+    return () => clearTimeout(t);
+  }, [prev]);
 
   const slide = HERO_SLIDES[idx];
 
@@ -20,7 +39,9 @@ export default function HeroCarousel() {
     <section className="relative h-[480px] w-full overflow-hidden bg-[#0b1f4b] sm:h-[560px]">
       {HERO_SLIDES.map((s, i) => (
         <div key={s.title} className={`absolute inset-0 transition-opacity duration-700 ${i === idx ? "opacity-100" : "opacity-0"}`} aria-hidden={i !== idx}>
-          <Image src={s.image} alt={s.title} fill priority={i === 0} className="object-cover" />
+          {(i === idx || i === prev) && (
+            <Image src={s.image} alt={s.title} fill priority={i === 0} sizes="100vw" className="object-cover" />
+          )}
           <div className="absolute inset-0 bg-gradient-to-r from-[#0b1f4b]/90 via-[#0b1f4b]/55 to-transparent" />
         </div>
       ))}
@@ -42,14 +63,14 @@ export default function HeroCarousel() {
       </div>
 
       <button
-        onClick={() => setIdx((idx - 1 + total) % total)}
+        onClick={() => go(idx - 1)}
         aria-label="আগের স্লাইড"
         className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition hover:bg-black/60"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M15 18l-6-6 6-6" /></svg>
       </button>
       <button
-        onClick={() => setIdx((idx + 1) % total)}
+        onClick={() => go(idx + 1)}
         aria-label="পরের স্লাইড"
         className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition hover:bg-black/60"
       >
@@ -60,9 +81,9 @@ export default function HeroCarousel() {
         {HERO_SLIDES.map((s, i) => (
           <button
             key={s.title}
-            onClick={() => setIdx(i)}
+            onClick={() => go(i)}
             aria-label={`স্লাইড ${i + 1}`}
-            className={`h-2.5 rounded-full transition-all ${i === idx ? "w-8 bg-[#f59e0b]" : "w-2.5 bg-white/60 hover:bg-white"}`}
+            className={`h-2.5 rounded-full transition-colors ${i === idx ? "w-8 bg-[#f59e0b]" : "w-2.5 bg-white/60 hover:bg-white"}`}
           />
         ))}
       </div>
