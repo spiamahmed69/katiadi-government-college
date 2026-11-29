@@ -24,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="bn" className="h-full antialiased">
       <head>
+        <meta name="google-site-verification" content="Pd46u__EeyOPdA7vH25QqWr38fpgo_v_n2uSozTBhkY" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
