@@ -137,7 +137,7 @@ export default function HomePage() {
                     </span>
                     <span>
                       <span className="text-sm font-bold leading-snug text-[#0f2a5a]">{n.title}</span>
-                      {n.isNew && <span className="ml-2 rounded-full bg-[#059669] px-2 py-0.5 text-[10px] font-bold text-white">New</span>}
+                      {n.isNew && <span className="ml-2 rounded-full bg-[#047857] px-2 py-0.5 text-[10px] font-bold text-white">New</span>}
                       <span className="mt-1 block text-xs text-[#64748b]">{n.no} • {n.category}</span>
                     </span>
                   </Link>
@@ -152,12 +152,12 @@ export default function HomePage() {
               <div className="mt-4 space-y-3">
                 {EVENTS.map((e) => (
                   <Link key={e.slug} href={`/events/${e.slug}`} className="flex gap-3 rounded-xl p-2 transition hover:bg-[#f8fafc]">
-                    <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-[#059669] text-white">
+                    <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-[#047857] text-white">
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z" /></svg>
                     </span>
                     <span>
                       <span className="text-sm font-bold leading-snug text-[#0f2a5a]">{e.title}</span>
-                      <span className="ml-2 rounded-full bg-[#059669] px-2 py-0.5 text-[10px] font-bold text-white">Upcoming</span>
+                      <span className="ml-2 rounded-full bg-[#047857] px-2 py-0.5 text-[10px] font-bold text-white">Upcoming</span>
                       <span className="mt-1 block text-xs text-[#64748b]">{e.dateLabel}</span>
                     </span>
                   </Link>
@@ -204,7 +204,7 @@ export default function HomePage() {
           ].map((c) => (
             <Link key={c.title} href={c.href} className="group overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-[#e2e8f0] transition hover:-translate-y-1 hover:shadow-xl">
               <div className="relative h-52 overflow-hidden">
-                <Image src={c.img} alt={c.title} fill className="object-cover transition duration-500 group-hover:scale-105" />
+                <Image src={c.img} alt={c.title} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover transition duration-500 group-hover:scale-105" />
                 <span className="absolute left-4 top-4 rounded-full bg-[#f59e0b] px-3 py-1 text-xs font-bold text-[#0b2447]">{c.badge}</span>
               </div>
               <div className="p-6">
@@ -223,13 +223,13 @@ export default function HomePage() {
           <SectionHead center eyebrow="Gallery" title="ক্যাম্পাস গ্যালারি" />
           <div className="grid gap-4 md:grid-cols-3">
             <Link href="/gallery" className="group relative block overflow-hidden rounded-2xl md:row-span-2">
-              <Image src={GALLERY[0].image} alt={GALLERY[0].title} fill className="object-cover transition duration-500 group-hover:scale-105" />
+              <Image src={GALLERY[0].image} alt={GALLERY[0].title} fill sizes="(max-width: 768px) 100vw, 420px" className="object-cover transition duration-500 group-hover:scale-105" />
               <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
               <span className="absolute bottom-4 left-4"><span className="text-xs font-bold text-[#fbbf24]">{GALLERY[0].cat}</span><span className="block font-extrabold text-white">{GALLERY[0].title}</span></span>
             </Link>
             {GALLERY.slice(1, 5).map((g) => (
               <Link key={g.title} href="/gallery" className="group relative block h-44 overflow-hidden rounded-2xl md:h-56">
-                <Image src={g.image} alt={g.title} fill className="object-cover transition duration-500 group-hover:scale-105" />
+                <Image src={g.image} alt={g.title} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover transition duration-500 group-hover:scale-105" />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                 <span className="absolute bottom-4 left-4"><span className="text-xs font-bold text-[#fbbf24]">{g.cat}</span><span className="block font-extrabold text-white">{g.title}</span></span>
               </Link>
@@ -289,7 +289,7 @@ export default function HomePage() {
           {POSTS.slice(0, 3).map((p) => (
             <Link key={p.slug} href={`/blog/${p.slug}`} className="group overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-[#e2e8f0] transition hover:-translate-y-1 hover:shadow-xl">
               <div className="relative h-48 overflow-hidden">
-                <Image src={p.image} alt={p.title} fill className="object-cover transition duration-500 group-hover:scale-105" />
+                <Image src={p.image} alt={p.title} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover transition duration-500 group-hover:scale-105" />
                 <span className="absolute left-4 top-4 rounded-full bg-[#f59e0b] px-3 py-1 text-xs font-bold text-[#0b2447]">{p.category}</span>
               </div>
               <div className="p-6">
