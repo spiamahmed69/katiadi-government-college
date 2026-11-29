@@ -46,7 +46,7 @@ export default function HeroCarousel() {
         </div>
       ))}
 
-      <div key={idx} className="hero-slide relative mx-auto flex h-full max-w-[1280px] flex-col justify-center px-4 sm:px-6">
+      <div key={idx} className="relative mx-auto flex h-full max-w-[1280px] flex-col justify-center px-4 sm:px-6">
         <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#fbbf24]">{slide.kicker}</p>
         <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
           {slide.title}
