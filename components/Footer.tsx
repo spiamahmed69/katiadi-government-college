@@ -47,6 +47,7 @@ export default function Footer() {
                 { label: "Gallery", href: "/gallery" },
                 { label: "Library", href: "/library" },
                 { label: "Alumni", href: "/alumni" },
+                { label: "Developer", href: "/developer" },
               ].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="transition hover:text-[#f59e0b]">{l.label}</Link>
@@ -119,6 +120,12 @@ export default function Footer() {
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-slate-400 sm:flex-row sm:px-6">
             <p>© ২০২৬ কটিয়াদী সরকারি কলেজ। সর্বস্বত্ব সংরক্ষিত।</p>
+            <p>
+              Project by{" "}
+              <a href="https://nlith-agency.netlify.app/" target="_blank" rel="noopener noreferrer" className="font-bold text-white transition hover:text-[#f59e0b]">
+                Nlith Agency
+              </a>
+            </p>
             <div className="flex gap-5">
               <Link href="/about" className="transition hover:text-white">Privacy Policy</Link>
               <Link href="/about" className="transition hover:text-white">Terms of Service</Link>
