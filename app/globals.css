@@ -27,18 +27,22 @@ body {
   background: #f1f5f9;
   color: var(--color-body);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* Subtle diagonal pinstripe texture for navy bands / hero overlay */
-.diagonal-texture {
-  background-image: repeating-linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.045) 0,
-    rgba(255, 255, 255, 0.045) 1px,
-    transparent 1px,
-    transparent 14px
-  );
+/* Subtle diagonal pinstripe texture for navy bands / hero overlay.
+   In @layer components so Tailwind bg/gradient utilities still win;
+   unlayered it overrode bg-gradient and left banners pale. */
+@layer components {
+  .diagonal-texture {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.045) 0,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+  }
 }
 
 /* Notice ticker marquee — pauses on hover/focus */
@@ -59,11 +63,11 @@ body {
 
 /* Hero carousel fade */
 @keyframes hero-fade {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0.35; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .hero-slide {
-  animation: hero-fade 0.7s ease-in-out;
+  animation: hero-fade 0.45s ease-out;
 }
 
 /* Thin styled scrollbar for horizontal tables on mobile */
