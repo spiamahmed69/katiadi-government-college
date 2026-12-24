@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import InnerHero, { SectionHead, PlaceholderBox, JsonLd, breadcrumbJsonLd } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "স্টাফ পোর্টাল | কটিয়াদী সরকারি কলেজ",
   description: "কটিয়াদী সরকারি কলেজের স্টাফ পোর্টাল — শিক্ষক ও কর্মচারীদের জন্য।",
-  alternates: { canonical: "https://katiadi-government-college.vercel.app/staff-portal" },
-  openGraph: {
-    title: "স্টাফ পোর্টাল | কটিয়াদী সরকারি কলেজ",
-    description: "কটিয়াদী সরকারি কলেজের স্টাফ পোর্টাল — শিক্ষক ও কর্মচারীদের জন্য।",
-    url: "https://katiadi-government-college.vercel.app/staff-portal",
-  },
-};
+  path: "/staff-portal", noindex: true,
+});
 
 export default function Page() {
   return (
@@ -28,15 +24,15 @@ export default function Page() {
       <SectionHead eyebrow="Coming Soon" title="যেসব সুবিধা আসছে" />
 <div className="grid gap-6 md:grid-cols-3">
               <div className="h-full rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0] transition hover:-translate-y-1 hover:shadow-xl">
-          <h3 className="mt-3 text-lg font-extrabold text-[#0f2a5a]">হাজিরা ব্যবস্থা</h3>
+          <h3 className="mt-3 text-lg font-extrabold text-[#12314e]">হাজিরা ব্যবস্থা</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">শিক্ষক ও কর্মচারীদের অনলাইন হাজিরা।</p>
         </div>
               <div className="h-full rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0] transition hover:-translate-y-1 hover:shadow-xl">
-          <h3 className="mt-3 text-lg font-extrabold text-[#0f2a5a]">নোটিশ</h3>
+          <h3 className="mt-3 text-lg font-extrabold text-[#12314e]">নোটিশ</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">অভ্যন্তরীণ নোটিশ ও নির্দেশনা।</p>
         </div>
               <div className="h-full rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0] transition hover:-translate-y-1 hover:shadow-xl">
-          <h3 className="mt-3 text-lg font-extrabold text-[#0f2a5a]">ছুটির আবেদন</h3>
+          <h3 className="mt-3 text-lg font-extrabold text-[#12314e]">ছুটির আবেদন</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">অনলাইনে ছুটির আবেদন ও অনুমোদন।</p>
         </div>
       </div>
