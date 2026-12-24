@@ -17,13 +17,13 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
       className="rounded-2xl bg-white p-6 shadow-lg ring-1 ring-[#e2e8f0]"
     >
       <div className={`grid gap-4 ${compact ? "sm:grid-cols-2" : ""}`}>
-        <input required placeholder="আপনার নাম" className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-sm text-[#0b2447] outline-none focus:border-[#1d4ed8]" />
-        <input required type="email" placeholder="ইমেইল ঠিকানা" className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-sm text-[#0b2447] outline-none focus:border-[#1d4ed8]" />
-        <input placeholder="ফোন নম্বর" className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-sm text-[#0b2447] outline-none focus:border-[#1d4ed8]" />
-        <input placeholder="বিষয়" className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-sm text-[#0b2447] outline-none focus:border-[#1d4ed8]" />
-        <textarea required rows={4} placeholder="আপনার বার্তা লিখুন..." className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-sm text-[#0b2447] outline-none focus:border-[#1d4ed8] sm:col-span-2" />
+        <input required placeholder="আপনার নাম" className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-sm text-[#0b2239] outline-none focus:border-[#1b4f9c]" />
+        <input required type="email" placeholder="ইমেইল ঠিকানা" className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-sm text-[#0b2239] outline-none focus:border-[#1b4f9c]" />
+        <input placeholder="ফোন নম্বর" className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-sm text-[#0b2239] outline-none focus:border-[#1b4f9c]" />
+        <input placeholder="বিষয়" className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-sm text-[#0b2239] outline-none focus:border-[#1b4f9c]" />
+        <textarea required rows={4} placeholder="আপনার বার্তা লিখুন..." className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-sm text-[#0b2239] outline-none focus:border-[#1b4f9c] sm:col-span-2" />
       </div>
-      <button type="submit" className="mt-5 w-full rounded-full bg-[#f59e0b] px-6 py-3 text-sm font-bold text-[#0b2447] transition hover:brightness-105">
+      <button type="submit" className="mt-5 w-full rounded-full bg-[#f59e0b] px-6 py-3 text-sm font-bold text-[#0b2239] transition hover:brightness-105">
         বার্তা পাঠান
       </button>
     </form>

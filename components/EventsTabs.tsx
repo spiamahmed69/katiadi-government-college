@@ -15,13 +15,13 @@ export default function EventsTabs() {
       <div className="mb-8 flex gap-2">
         <button
           onClick={() => setTab("upcoming")}
-          className={`rounded-full px-6 py-2.5 text-sm font-bold transition ${tab === "upcoming" ? "bg-[#0f2a5c] text-white" : "bg-[#e2e8f0] text-[#475569] hover:bg-[#cbd5e1]"}`}
+          className={`rounded-full px-6 py-2.5 text-sm font-bold transition ${tab === "upcoming" ? "bg-[#12314e] text-white" : "bg-[#e2e8f0] text-[#475569] hover:bg-[#cbd5e1]"}`}
         >
           Upcoming
         </button>
         <button
           onClick={() => setTab("past")}
-          className={`rounded-full px-6 py-2.5 text-sm font-bold transition ${tab === "past" ? "bg-[#0f2a5c] text-white" : "bg-[#e2e8f0] text-[#475569] hover:bg-[#cbd5e1]"}`}
+          className={`rounded-full px-6 py-2.5 text-sm font-bold transition ${tab === "past" ? "bg-[#12314e] text-white" : "bg-[#e2e8f0] text-[#475569] hover:bg-[#cbd5e1]"}`}
         >
           Past
         </button>
@@ -36,7 +36,7 @@ export default function EventsTabs() {
                 <span className="absolute left-4 top-4 rounded-full bg-[#059669] px-3 py-1 text-xs font-bold text-white">Upcoming</span>
               </div>
               <div className="p-6">
-                <h3 className="text-lg font-extrabold text-[#0f2a5a] group-hover:text-[#1d4ed8]">{e.title}</h3>
+                <h3 className="text-lg font-extrabold text-[#12314e] group-hover:text-[#1b4f9c]">{e.title}</h3>
                 <p className="mt-2 text-xs font-semibold text-[#64748b]">{e.dateLabel}</p>
                 <p className="mt-3 text-sm leading-relaxed text-[#475569]">{e.desc}</p>
               </div>

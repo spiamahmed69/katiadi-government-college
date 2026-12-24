@@ -15,7 +15,7 @@ export default function LoginForm() {
           <button
             key={r}
             onClick={() => { setRole(r); setTried(false); }}
-            className={`rounded-full py-2.5 text-xs font-bold transition sm:text-sm ${role === r ? "bg-[#f59e0b] text-[#0b2447]" : "text-[#475569] hover:text-[#0f2a5a]"}`}
+            className={`rounded-full py-2.5 text-xs font-bold transition sm:text-sm ${role === r ? "bg-[#f59e0b] text-[#0b2239]" : "text-[#475569] hover:text-[#12314e]"}`}
           >
             {r}
           </button>
@@ -27,14 +27,14 @@ export default function LoginForm() {
         onSubmit={(e) => { e.preventDefault(); setTried(true); }}
       >
         <div>
-          <label className="mb-1.5 block text-sm font-bold text-[#0f2a5a]">User ID</label>
-          <input required placeholder={`${role} ID লিখুন`} className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-sm text-[#0b2447] outline-none focus:border-[#1d4ed8]" />
+          <label className="mb-1.5 block text-sm font-bold text-[#12314e]">User ID</label>
+          <input required placeholder={`${role} ID লিখুন`} className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-sm text-[#0b2239] outline-none focus:border-[#1b4f9c]" />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-bold text-[#0f2a5a]">Password</label>
-          <input required type="password" placeholder="পাসওয়ার্ড লিখুন" className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-sm text-[#0b2447] outline-none focus:border-[#1d4ed8]" />
+          <label className="mb-1.5 block text-sm font-bold text-[#12314e]">Password</label>
+          <input required type="password" placeholder="পাসওয়ার্ড লিখুন" className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-sm text-[#0b2239] outline-none focus:border-[#1b4f9c]" />
         </div>
-        <button type="submit" className="w-full rounded-full bg-[#f59e0b] px-6 py-3.5 text-sm font-bold text-[#0b2447] transition hover:brightness-105">
+        <button type="submit" className="w-full rounded-full bg-[#f59e0b] px-6 py-3.5 text-sm font-bold text-[#0b2239] transition hover:brightness-105">
           লগইন করুন
         </button>
       </form>
