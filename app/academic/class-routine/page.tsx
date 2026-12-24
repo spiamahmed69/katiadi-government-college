@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import InnerHero, { SectionHead, PlaceholderBox, JsonLd, breadcrumbJsonLd } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "ক্লাস রুটিন | কটিয়াদী সরকারি কলেজ",
   description: "কটিয়াদী সরকারি কলেজের ক্লাস রুটিন — শ্রেণি ও শাখা অনুযায়ী সাপ্তাহিক ক্লাসের সময়সূচি।",
-  alternates: { canonical: "https://katiadi-government-college.vercel.app/academic/class-routine" },
-  openGraph: {
-    title: "ক্লাস রুটিন | কটিয়াদী সরকারি কলেজ",
-    description: "কটিয়াদী সরকারি কলেজের ক্লাস রুটিন — শ্রেণি ও শাখা অনুযায়ী সাপ্তাহিক ক্লাসের সময়সূচি।",
-    url: "https://katiadi-government-college.vercel.app/academic/class-routine",
-  },
-};
+  path: "/academic/class-routine",
+});
 
 export default function Page() {
   return (
@@ -28,15 +24,15 @@ export default function Page() {
       <SectionHead eyebrow="Instructions" title="শিক্ষার্থীদের জন্য নির্দেশনা" />
 <div className="grid gap-4 md:grid-cols-2">
         <div className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0]">
-          <h3 className="font-extrabold text-[#0f2a5a]">সময়মতো উপস্থিতি</h3>
+          <h3 className="font-extrabold text-[#12314e]">সময়মতো উপস্থিতি</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">প্রতিটি ক্লাসে নির্ধারিত সময়ে উপস্থিত থাকা বাধ্যতামূলক।</p>
         </div>
         <div className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0]">
-          <h3 className="font-extrabold text-[#0f2a5a]">রুটিন পরিবর্তন</h3>
+          <h3 className="font-extrabold text-[#12314e]">রুটিন পরিবর্তন</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">রুটিনে কোনো পরিবর্তন হলে নোটিশ বোর্ডে জানিয়ে দেওয়া হবে।</p>
         </div>
         <div className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0]">
-          <h3 className="font-extrabold text-[#0f2a5a]">অনুপস্থিতি</h3>
+          <h3 className="font-extrabold text-[#12314e]">অনুপস্থিতি</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">অনুপস্থিতির ক্ষেত্রে শ্রেণি শিক্ষকের অনুমতি নিতে হবে।</p>
         </div>
       </div>
