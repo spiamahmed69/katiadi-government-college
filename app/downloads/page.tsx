@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import InnerHero, { SectionHead, PlaceholderBox, JsonLd, breadcrumbJsonLd } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "ডাউনলোড | কটিয়াদী সরকারি কলেজ",
   description: "কটিয়াদী সরকারি কলেজের ডাউনলোড — ভর্তি ফরম, রুটিন, সিলেবাস ও অন্যান্য ফাইল।",
-  alternates: { canonical: "https://katiadi-government-college.vercel.app/downloads" },
-  openGraph: {
-    title: "ডাউনলোড | কটিয়াদী সরকারি কলেজ",
-    description: "কটিয়াদী সরকারি কলেজের ডাউনলোড — ভর্তি ফরম, রুটিন, সিলেবাস ও অন্যান্য ফাইল।",
-    url: "https://katiadi-government-college.vercel.app/downloads",
-  },
-};
+  path: "/downloads",
+});
 
 export default function Page() {
   return (
@@ -28,15 +24,15 @@ export default function Page() {
       <SectionHead eyebrow="Categories" title="যেসব ফাইল আসছে" />
 <div className="grid gap-6 md:grid-cols-3">
               <div className="h-full rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0] transition hover:-translate-y-1 hover:shadow-xl">
-          <h3 className="mt-3 text-lg font-extrabold text-[#0f2a5a]">ভর্তি ফরম</h3>
+          <h3 className="mt-3 text-lg font-extrabold text-[#12314e]">ভর্তি ফরম</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">একাদশ শ্রেণি ও ডিগ্রি (পাস) ভর্তির আবেদন ফরম।</p>
         </div>
               <div className="h-full rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0] transition hover:-translate-y-1 hover:shadow-xl">
-          <h3 className="mt-3 text-lg font-extrabold text-[#0f2a5a]">রুটিন</h3>
+          <h3 className="mt-3 text-lg font-extrabold text-[#12314e]">রুটিন</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">ক্লাস রুটিন ও পরীক্ষার রুটিনের পিডিএফ।</p>
         </div>
               <div className="h-full rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0] transition hover:-translate-y-1 hover:shadow-xl">
-          <h3 className="mt-3 text-lg font-extrabold text-[#0f2a5a]">সিলেবাস</h3>
+          <h3 className="mt-3 text-lg font-extrabold text-[#12314e]">সিলেবাস</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">কোর্সভিত্তিক সিলেবাসের পিডিএফ।</p>
         </div>
       </div>
