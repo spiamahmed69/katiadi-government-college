@@ -1,0 +1,36 @@
+# কটিয়াদী সরকারি কলেজ (Katiadi Government College)
+
+> কটিয়াদী সরকারি কলেজ — ১৯৬৮ সালের ১ জুলাই প্রতিষ্ঠিত, কটিয়াদী উপজেলার (কিশোরগঞ্জ) সর্বোচ্চ বিদ্যাপীঠ। উচ্চ মাধ্যমিক (ঢাকা শিক্ষা বোর্ড অধিভুক্ত) ও ডিগ্রি (পাস) (জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত) শিক্ষা দেওয়া হয়। EIIN: 110434, জাতীয় বিশ্ববিদ্যালয় কলেজ কোড: 4905। ঠিকানা: কটিয়াদী, কিশোরগঞ্জ, ঢাকা ২৩৩০, বাংলাদেশ। ফোন: 01714637423, ইমেইল: katiadicollege@yahoo.com। প্রায় ৩,০০০ শিক্ষার্থী, ৭.৭৮ একর ক্যাম্পাস। প্রতিষ্ঠাতা: মোজাফ্‌ফর উদ্দিন আহমদ। ভারপ্রাপ্ত অধ্যক্ষ: মোঃ হারুন আর রশিদ।
+
+## মূল পেজসমূহ
+
+- [হোম](https://katiadi-government-college.vercel.app/): কলেজ পরিচিতি, ডিগ্রি কোর্স, নোটিশ, ইভেন্ট ও গুরুত্বপূর্ণ লিংক
+- [আমাদের গল্প](https://katiadi-government-college.vercel.app/about): কলেজের ইতিহাস (১৯৬৮–বর্তমান)
+- [অধ্যক্ষের বার্তা](https://katiadi-government-college.vercel.app/about/principal)
+- [লক্ষ্য ও উদ্দেশ্য](https://katiadi-government-college.vercel.app/about/mission-vision)
+- [গভর্নিং বডি](https://katiadi-government-college.vercel.app/about/governing-body)
+- [নোটিশ বোর্ড](https://katiadi-government-college.vercel.app/notices): সরকারি নোটিশসমূহ
+- [ভর্তি](https://katiadi-government-college.vercel.app/admission): একাদশ শ্রেণি ও ডিগ্রি (পাস) ভর্তির প্রক্রিয়া
+- [অনলাইনে আবেদন](https://katiadi-government-college.vercel.app/admission/apply)
+- [একাডেমিক প্রোগ্রাম](https://katiadi-government-college.vercel.app/academic/programs)
+- [বিভাগসমূহ](https://katiadi-government-college.vercel.app/departments): BA, BSS, BBS, BSc (পাস) — মোট ৩৮০ আসন ও উচ্চ মাধ্যমিক
+- [শিক্ষক ও কর্মচারী](https://katiadi-government-college.vercel.app/teachers)
+- [ফলাফল](https://katiadi-government-college.vercel.app/academic/results)
+- [ক্লাস রুটিন](https://katiadi-government-college.vercel.app/academic/class-routine)
+- [পরীক্ষার রুটিন](https://katiadi-government-college.vercel.app/academic/exam-routine)
+- [সিলেবাস](https://katiadi-government-college.vercel.app/academic/syllabus)
+- [একাডেমিক ক্যালেন্ডার](https://katiadi-government-college.vercel.app/academic/calendar)
+- [লাইব্রেরি](https://katiadi-government-college.vercel.app/library)
+- [ক্লাবসমূহ](https://katiadi-government-college.vercel.app/clubs)
+- [গ্যালারি](https://katiadi-government-college.vercel.app/gallery)
+- [ইভেন্টসমূহ](https://katiadi-government-college.vercel.app/events)
+- [প্রাক্তন শিক্ষার্থী](https://katiadi-government-college.vercel.app/alumni)
+- [খবর ও লেখা](https://katiadi-government-college.vercel.app/blog)
+- [ডাউনলোড](https://katiadi-government-college.vercel.app/downloads)
+- [যোগাযোগ](https://katiadi-government-college.vercel.app/contact)
+
+## তথ্য
+
+- ডিগ্রি (পাস) আসন: BA ২৫০, BSS ৬০, BBS ৪০, BSc ৩০ — মোট ৩৮০
+- উল্লেখযোগ্য প্রাক্তন শিক্ষার্থী: নূর মোহাম্মদ (সাবেক আইজিপি ও সাংসদ)
+- সাইটম্যাপ: https://katiadi-government-college.vercel.app/sitemap.xml
