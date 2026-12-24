@@ -164,7 +164,7 @@ async function MonthCalendar() {
               aria-current={day === today ? "date" : undefined}
               className={`rounded-lg py-1.5 ${
                 day === today
-                  ? "bg-[#f59e0b] font-bold text-[#0b2239] ring-2 ring-[#12314e]/20"
+                  ? "bg-[#f59e0b] font-bold text-[#0b2239] ring-2 ring-[#b45309] shadow-[0_4px_12px_rgba(245,158,11,0.55)]"
                   : "text-[#475569] hover:bg-[#f1f5f9]"
               }`}
             >
