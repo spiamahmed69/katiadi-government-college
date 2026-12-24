@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import InnerHero, { JsonLd, breadcrumbJsonLd, PlaceholderBox } from "@/components/ui";
 import { POSTS } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "খবর ও লেখা | কটিয়াদী সরকারি কলেজ",
   description: "কটিয়াদী সরকারি কলেজের খবর ও লেখা — কলেজের ইতিহাস, ভর্তি তথ্য ও প্রাক্তন শিক্ষার্থীদের গল্প।",
-  alternates: { canonical: "https://katiadi-government-college.vercel.app/blog" },
-  openGraph: {
-    title: "খবর ও লেখা | কটিয়াদী সরকারি কলেজ",
-    description: "কলেজের ইতিহাস, ভর্তি তথ্য ও প্রাক্তন শিক্ষার্থীদের গল্প।",
-    url: "https://katiadi-government-college.vercel.app/blog",
-  },
-};
+  path: "/blog",
+});
 
 export default function BlogPage() {
   const [featured, ...rest] = POSTS;
@@ -33,11 +29,11 @@ export default function BlogPage() {
             <Image src={featured.image} alt={featured.title} fill className="object-cover transition duration-500 group-hover:scale-105" />
           </div>
           <div className="flex-1 p-6 sm:p-8">
-            <span className="inline-block rounded-full bg-[#f59e0b] px-3 py-1 text-xs font-bold text-[#0b2447]">{featured.category}</span>
-            <h2 className="mt-4 text-2xl font-extrabold leading-snug text-[#0f2a5a] group-hover:text-[#1d4ed8] sm:text-3xl">{featured.title}</h2>
+            <span className="inline-block rounded-full bg-[#f59e0b] px-3 py-1 text-xs font-bold text-[#0b2239]">{featured.category}</span>
+            <h2 className="mt-4 text-2xl font-extrabold leading-snug text-[#12314e] group-hover:text-[#1b4f9c] sm:text-3xl">{featured.title}</h2>
             <p className="mt-2 text-xs font-semibold text-[#64748b]">{featured.date} • {featured.author}</p>
             <p className="mt-4 leading-relaxed text-[#475569]">{featured.excerpt}</p>
-            <span className="mt-5 inline-block text-sm font-bold text-[#1d4ed8]">পুরো লেখা পড়ুন →</span>
+            <span className="mt-5 inline-block text-sm font-bold text-[#1b4f9c]">পুরো লেখা পড়ুন →</span>
           </div>
         </Link>
 
@@ -47,10 +43,10 @@ export default function BlogPage() {
             <Link key={p.slug} href={`/blog/${p.slug}`} className="group overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-[#e2e8f0] transition hover:-translate-y-1 hover:shadow-xl">
               <div className="relative h-48 overflow-hidden">
                 <Image src={p.image} alt={p.title} fill className="object-cover transition duration-500 group-hover:scale-105" />
-                <span className="absolute left-4 top-4 rounded-full bg-[#f59e0b] px-3 py-1 text-xs font-bold text-[#0b2447]">{p.category}</span>
+                <span className="absolute left-4 top-4 rounded-full bg-[#f59e0b] px-3 py-1 text-xs font-bold text-[#0b2239]">{p.category}</span>
               </div>
               <div className="p-6">
-                <h3 className="text-lg font-extrabold leading-snug text-[#0f2a5a] group-hover:text-[#1d4ed8]">{p.title}</h3>
+                <h3 className="text-lg font-extrabold leading-snug text-[#12314e] group-hover:text-[#1b4f9c]">{p.title}</h3>
                 <p className="mt-2 text-xs font-semibold text-[#64748b]">{p.date} • {p.author}</p>
                 <p className="mt-3 text-sm leading-relaxed text-[#475569]">{p.excerpt}</p>
               </div>
