@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import InnerHero, { SectionHead, PlaceholderBox, JsonLd, breadcrumbJsonLd } from "@/components/ui";
 import { GALLERY } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "গ্যালারি | কটিয়াদী সরকারি কলেজ",
   description: "কটিয়াদী সরকারি কলেজের গ্যালারি — ক্যাম্পাস, শ্রেণিকক্ষ, লাইব্রেরি, ক্রীড়া ও অনুষ্ঠানের ছবি।",
-  alternates: { canonical: "https://katiadi-government-college.vercel.app/gallery" },
-  openGraph: {
-    title: "গ্যালারি | কটিয়াদী সরকারি কলেজ",
-    description: "কটিয়াদী সরকারি কলেজের গ্যালারি — ক্যাম্পাস, শ্রেণিকক্ষ, লাইব্রেরি, ক্রীড়া ও অনুষ্ঠানের ছবি।",
-    url: "https://katiadi-government-college.vercel.app/gallery",
-  },
-};
+  path: "/gallery",
+});
 
 export default function Page() {
   return (
