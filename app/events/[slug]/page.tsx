@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import InnerHero, { JsonLd, breadcrumbJsonLd, PlaceholderBox } from "@/components/ui";
+import { pageMeta } from "@/lib/seo";
 import { EVENTS } from "@/lib/site";
 
 export async function generateStaticParams() {
@@ -12,18 +13,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const e = EVENTS.find((x) => x.slug === slug);
-  if (!e) return { title: "ইভেন্ট পাওয়া যায়নি" };
-  return {
-    title: e.title,
-    description: e.desc,
-    alternates: { canonical: `https://katiadi-government-college.vercel.app/events/${e.slug}` },
-    openGraph: {
-      title: e.title,
-      description: e.desc,
-      url: `https://katiadi-government-college.vercel.app/events/${e.slug}`,
-      images: [{ url: e.image, alt: e.title }],
-    },
-  };
+  if (!e) return { title: "ইভেন্ট পাওয়া যায়নি", robots: { index: false, follow: true } };
+  return pageMeta({
+    title: `${e.title} | কটিয়াদী সরকারি কলেজ`,
+    description: `${e.desc} কটিয়াদী সরকারি কলেজ, EIIN ১১০৪৩৪।`,
+    path: `/events/${e.slug}`,
+    image: e.image,
+  });
 }
 
 export default async function EventPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -34,6 +30,20 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
 
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "Event",
+        name: e.title,
+        description: e.desc,
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        location: {
+          "@type": "Place",
+          name: "কটিয়াদী সরকারি কলেজ",
+          address: "কটিয়াদী, কিশোরগঞ্জ, ঢাকা ২৩৩০, বাংলাদেশ",
+        },
+        organizer: { "@type": "Organization", name: "কটিয়াদী সরকারি কলেজ" },
+        url: `https://katiadi-government-college.vercel.app/events/${e.slug}`,
+      }} />
       <JsonLd data={breadcrumbJsonLd([
         { name: "Home", path: "/" },
         { name: "Events", path: "/events" },
@@ -55,7 +65,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
             <div className="mt-6 rounded-2xl bg-white p-6 text-[15px] leading-relaxed text-[#475569] shadow-md ring-1 ring-[#e2e8f0] sm:p-8">
               <p>{e.desc}</p>
               <p className="mt-4">
-                <span className="font-bold text-[#0f2a5a]">তারিখ: </span>
+                <span className="font-bold text-[#12314e]">তারিখ: </span>
                 {e.dateLabel}। বিস্তারিত সময়সূচি ঘোষণা হলে নোটিশ বোর্ডে জানিয়ে দেওয়া হবে।
               </p>
             </div>
@@ -65,16 +75,16 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
           </div>
           <aside>
             <div className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0]">
-              <h2 className="text-lg font-extrabold text-[#0f2a5a]">অন্যান্য ইভেন্ট</h2>
+              <h2 className="text-lg font-extrabold text-[#12314e]">অন্যান্য ইভেন্ট</h2>
               <div className="mt-4 space-y-3">
                 {others.map((o) => (
                   <Link key={o.slug} href={`/events/${o.slug}`} className="block rounded-xl p-3 transition hover:bg-[#f8fafc]">
-                    <span className="text-sm font-bold text-[#0f2a5a]">{o.title}</span>
+                    <span className="text-sm font-bold text-[#12314e]">{o.title}</span>
                     <span className="mt-0.5 block text-xs text-[#64748b]">{o.dateLabel}</span>
                   </Link>
                 ))}
               </div>
-              <Link href="/events" className="mt-4 inline-block text-sm font-bold text-[#1d4ed8] hover:underline">
+              <Link href="/events" className="mt-4 inline-block text-sm font-bold text-[#1b4f9c] hover:underline">
                 সব ইভেন্ট দেখুন →
               </Link>
             </div>
