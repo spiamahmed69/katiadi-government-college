@@ -1,33 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-hind), var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-poppins), var(--font-hind), ui-sans-serif, system-ui, sans-serif;
 
-  /* Brand palette — corrected from the live reference browse */
-  --color-brand: #1d4ed8;
-  --color-navy: #0b2447;
-  --color-navy2: #0f2a5c;
-  --color-royal: #1d4ed8;
-  --color-purple: #5b0a8f;
-  --color-purple2: #6a0dad;
-  --color-green: #15803d;
-  --color-emerald: #059669;
-  --color-mint: #10b981;
-  --color-sky: #0ea5e9;
-  --color-red: #ef4444;
+  /* Karmo-style palette: navy + amber on slate */
+  --color-navy: #12314e;
+  --color-navy-dark: #0b2239;
+  --color-navy-mid: #1b3a5c;
+  --color-navy-soft: #24466b;
   --color-amber: #f59e0b;
   --color-amber2: #fbbf24;
-  --color-gold: #b45309;
-  --color-gold2: #d97706;
+  --color-page: #f1f5f9;
+  --color-section: #e8eef4;
   --color-body: #475569;
-  --color-muted: #64748b;
-  --color-light: #f8fafc;
-  --color-slatelight: #f1f5f9;
+  --color-muted: #94a3b8;
   --color-border: #e2e8f0;
-  --color-footer: #081a33;
-  --color-footer2: #0a1f44;
-  --color-hero-from: #0b1f4b;
-  --color-hero-to: #09367f;
 }
 
 html {
@@ -36,30 +24,46 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background: #ffffff;
+  background: #f1f5f9;
   color: var(--color-body);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-/* Notice ticker marquee */
+/* Subtle diagonal pinstripe texture for navy bands / hero overlay */
+.diagonal-texture {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.045) 0,
+    rgba(255, 255, 255, 0.045) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+/* Notice ticker marquee — pauses on hover/focus */
 @keyframes ticker-scroll {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 .ticker-track {
-  animation: ticker-scroll 36s linear infinite;
+  animation: ticker-scroll 40s linear infinite;
 }
-.ticker-track:hover {
+.ticker-track:hover,
+.ticker-track:focus-within {
   animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
 }
 
 /* Hero carousel fade */
 @keyframes hero-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .hero-slide {
-  animation: hero-fade 0.9s ease-in-out;
+  animation: hero-fade 0.7s ease-in-out;
 }
 
 /* Thin styled scrollbar for horizontal tables on mobile */
