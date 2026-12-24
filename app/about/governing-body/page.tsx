@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import InnerHero, { SectionHead, PlaceholderBox, JsonLd, breadcrumbJsonLd } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "গভর্নিং বডি | কটিয়াদী সরকারি কলেজ",
   description: "কটিয়াদী সরকারি কলেজের গভর্নিং বডির সদস্যদের তালিকা।",
-  alternates: { canonical: "https://katiadi-government-college.vercel.app/about/governing-body" },
-  openGraph: {
-    title: "গভর্নিং বডি | কটিয়াদী সরকারি কলেজ",
-    description: "কটিয়াদী সরকারি কলেজের গভর্নিং বডির সদস্যদের তালিকা।",
-    url: "https://katiadi-government-college.vercel.app/about/governing-body",
-  },
-};
+  path: "/about/governing-body",
+});
 
 export default function Page() {
   return (
@@ -28,15 +24,15 @@ export default function Page() {
       <SectionHead eyebrow="Roles" title="গভর্নিং বডির দায়িত্ব" />
 <div className="grid gap-6 md:grid-cols-3">
               <div className="h-full rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0] transition hover:-translate-y-1 hover:shadow-xl">
-          <h3 className="mt-3 text-lg font-extrabold text-[#0f2a5a]">সভাপতি</h3>
+          <h3 className="mt-3 text-lg font-extrabold text-[#12314e]">সভাপতি</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">গভর্নিং বডির সভায় সভাপতিত্ব ও কলেজের সার্বিক উন্নয়ন তদারকি।</p>
         </div>
               <div className="h-full rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0] transition hover:-translate-y-1 hover:shadow-xl">
-          <h3 className="mt-3 text-lg font-extrabold text-[#0f2a5a]">সদস্য</h3>
+          <h3 className="mt-3 text-lg font-extrabold text-[#12314e]">সদস্য</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">শিক্ষক প্রতিনিধি, অভিভাবক প্রতিনিধি ও শিক্ষানুরাগী সদস্যরা কলেজের নীতি নির্ধারণে মতামত দেন।</p>
         </div>
               <div className="h-full rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0] transition hover:-translate-y-1 hover:shadow-xl">
-          <h3 className="mt-3 text-lg font-extrabold text-[#0f2a5a]">সদস্য সচিব</h3>
+          <h3 className="mt-3 text-lg font-extrabold text-[#12314e]">সদস্য সচিব</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">কলেজের অধ্যক্ষ সদস্য সচিব হিসেবে গভর্নিং বডির সিদ্ধান্ত বাস্তবায়ন করেন।</p>
         </div>
       </div>
