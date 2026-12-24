@@ -80,6 +80,7 @@ export default function Header() {
   const homeActive = pathname === "/";
 
   return (
+    <>
     <header className="w-full">
       {/* Thin navy top bar */}
       <div className="bg-[#0b2239] text-white">
@@ -126,8 +127,10 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Sticky nav */}
-      <div className="sticky top-0 z-50 border-t-[3px] border-[#f59e0b] bg-[#0b2239] shadow-[0_6px_18px_rgba(11,34,57,0.35)]">
+    </header>
+
+      {/* Sticky nav — outside <header> so sticky is not clipped by the header box */}
+      <div className="sticky top-0 z-50 w-full self-start border-t-[3px] border-[#f59e0b] bg-[#0b2239] shadow-[0_6px_18px_rgba(11,34,57,0.35)]">
         {/* Desktop nav */}
         <nav aria-label="প্রধান মেনু" className="mx-auto hidden max-w-[1280px] items-stretch px-4 sm:px-6 lg:flex">
           <Link
@@ -258,6 +261,6 @@ export default function Header() {
           </nav>
         )}
       </div>
-    </header>
+    </>
   );
 }
