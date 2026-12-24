@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import InnerHero, { SectionHead, PlaceholderBox, JsonLd, breadcrumbJsonLd } from "@/components/ui";
 import { CLUBS } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "সব ক্লাব | কটিয়াদী সরকারি কলেজ",
   description: "কটিয়াদী সরকারি কলেজের ক্লাবসমূহ — বিজ্ঞান ক্লাব, বিতর্ক ক্লাব, সাংস্কৃতিক ক্লাব, ক্রীড়া ক্লাব, রোভার স্কাউট ও আইসিটি ক্লাব।",
-  alternates: { canonical: "https://katiadi-government-college.vercel.app/clubs" },
-  openGraph: {
-    title: "সব ক্লাব | কটিয়াদী সরকারি কলেজ",
-    description: "কটিয়াদী সরকারি কলেজের ক্লাবসমূহ — বিজ্ঞান ক্লাব, বিতর্ক ক্লাব, সাংস্কৃতিক ক্লাব, ক্রীড়া ক্লাব, রোভার স্কাউট ও আইসিটি ক্লাব।",
-    url: "https://katiadi-government-college.vercel.app/clubs",
-  },
-};
+  path: "/clubs",
+});
 
 export default function Page() {
   return (
@@ -29,7 +25,7 @@ export default function Page() {
               <Image src={c.image} alt={c.name} fill className="object-cover transition duration-500 group-hover:scale-105" />
             </div>
             <div className="p-6">
-              <h3 className="text-lg font-extrabold text-[#0f2a5a]">{c.name}</h3>
+              <h3 className="text-lg font-extrabold text-[#12314e]">{c.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#475569]">{c.desc}</p>
               <p className="mt-4 text-xs font-semibold text-[#64748b]">সদস্য হতে কলেজ অফিসে যোগাযোগ করুন।</p>
             </div>
