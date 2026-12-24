@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import InnerHero, { JsonLd, breadcrumbJsonLd } from "@/components/ui";
 import LoginForm from "@/components/LoginForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "লগইন | কটিয়াদী সরকারি কলেজ",
   description: "কটিয়াদী সরকারি কলেজের লগইন — Admin, Teacher, Student ও Parent রোলের জন্য।",
-  alternates: { canonical: "https://katiadi-government-college.vercel.app/login" },
-  openGraph: {
-    title: "লগইন | কটিয়াদী সরকারি কলেজ",
-    description: "Admin, Teacher, Student ও Parent রোলের জন্য লগইন।",
-    url: "https://katiadi-government-college.vercel.app/login",
-  },
-};
+  path: "/login", noindex: true,
+});
 
 export default function LoginPage() {
   return (
