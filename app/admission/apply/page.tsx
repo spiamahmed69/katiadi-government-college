@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import InnerHero, { JsonLd, breadcrumbJsonLd } from "@/components/ui";
 import ApplyForm from "@/components/ApplyForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "অনলাইনে আবেদন করুন | কটিয়াদী সরকারি কলেজ",
   description: "কটিয়াদী সরকারি কলেজে ভর্তির অনলাইন আবেদন ফরম — একাদশ শ্রেণি ও ডিগ্রি (পাস) ভর্তির জন্য।",
-  alternates: { canonical: "https://katiadi-government-college.vercel.app/admission/apply" },
-  openGraph: {
-    title: "অনলাইনে আবেদন করুন | কটিয়াদী সরকারি কলেজ",
-    description: "ভর্তির অনলাইন আবেদন ফরম — একাদশ শ্রেণি ও ডিগ্রি (পাস)।",
-    url: "https://katiadi-government-college.vercel.app/admission/apply",
-  },
-};
+  path: "/admission/apply",
+});
 
 export default function ApplyPage() {
   return (
