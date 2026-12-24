@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import InnerHero, { JsonLd, breadcrumbJsonLd, PlaceholderBox } from "@/components/ui";
+import { pageMeta } from "@/lib/seo";
 import { DEPARTMENTS, HSC_CARD } from "@/lib/site";
 
 type Dept = (typeof DEPARTMENTS)[number] | typeof HSC_CARD;
@@ -19,18 +20,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const d = getDept(slug);
-  if (!d) return { title: "বিভাগ পাওয়া যায়নি" };
-  return {
-    title: d.name,
-    description: d.desc,
-    alternates: { canonical: `https://katiadi-government-college.vercel.app/departments/${slug}` },
-    openGraph: {
-      title: `${d.name} | কটিয়াদী সরকারি কলেজ`,
-      description: d.desc,
-      url: `https://katiadi-government-college.vercel.app/departments/${slug}`,
-      images: [{ url: d.image, alt: d.name }],
-    },
-  };
+  if (!d) return { title: "বিভাগ পাওয়া যায়নি", robots: { index: false, follow: true } };
+  return pageMeta({
+    title: `${d.name} (${d.nameEn}) | কটিয়াদী সরকারি কলেজ`,
+    description: `${d.desc} আসন: ${d.seats}। কটিয়াদী সরকারি কলেজ, EIIN ১১০৪৩৪।`,
+    path: `/departments/${slug}`,
+    image: d.image,
+  });
 }
 
 export default async function DepartmentPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -41,6 +37,19 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
 
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "Course",
+        name: `${d.name} (${d.nameEn})`,
+        description: d.desc,
+        inLanguage: "bn-BD",
+        provider: {
+          "@type": "CollegeOrUniversity",
+          name: "কটিয়াদী সরকারি কলেজ",
+          url: "https://katiadi-government-college.vercel.app",
+        },
+        url: `https://katiadi-government-college.vercel.app/departments/${slug}`,
+      }} />
       <JsonLd data={breadcrumbJsonLd([
         { name: "Home", path: "/" },
         { name: "Departments", path: "/departments" },
@@ -66,7 +75,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
               ].map((s) => (
                 <div key={s.label} className="rounded-2xl bg-white p-5 text-center shadow-md ring-1 ring-[#e2e8f0]">
                   <p className="text-xs font-extrabold uppercase tracking-wider text-[#b45309]">{s.label}</p>
-                  <p className="mt-1.5 text-sm font-bold leading-snug text-[#0f2a5a]">{s.value}</p>
+                  <p className="mt-1.5 text-sm font-bold leading-snug text-[#12314e]">{s.value}</p>
                 </div>
               ))}
             </div>
@@ -82,16 +91,16 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
           </div>
           <aside>
             <div className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0]">
-              <h2 className="text-lg font-extrabold text-[#0f2a5a]">অন্যান্য বিভাগ</h2>
+              <h2 className="text-lg font-extrabold text-[#12314e]">অন্যান্য বিভাগ</h2>
               <div className="mt-4 space-y-3">
                 {others.map((o) => (
                   <Link key={o.slug} href={`/departments/${o.slug}`} className="block rounded-xl p-3 transition hover:bg-[#f8fafc]">
-                    <span className="text-sm font-bold text-[#0f2a5a]">{o.name}</span>
+                    <span className="text-sm font-bold text-[#12314e]">{o.name}</span>
                     <span className="mt-0.5 block text-xs text-[#64748b]">{o.level} • {o.seats}</span>
                   </Link>
                 ))}
               </div>
-              <Link href="/departments" className="mt-4 inline-block text-sm font-bold text-[#1d4ed8] hover:underline">
+              <Link href="/departments" className="mt-4 inline-block text-sm font-bold text-[#1b4f9c] hover:underline">
                 সব বিভাগ দেখুন →
               </Link>
             </div>
