@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -78,6 +78,25 @@ export default function Header() {
   const [openSub, setOpenSub] = useState<string | null>(null);
   const pathname = usePathname() ?? "/";
   const homeActive = pathname === "/";
+  // CSS sticky does not pin inside the flex-column body, so pin with
+  // fixed positioning once the nav's sentinel scrolls past the top.
+  const [stuck, setStuck] = useState(false);
+  const [navH, setNavH] = useState(0);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setStuck(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+        if (navRef.current) setNavH(navRef.current.offsetHeight);
+      },
+      { threshold: 0 }
+    );
+    io.observe(sentinel);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <>
@@ -129,8 +148,13 @@ export default function Header() {
 
     </header>
 
-      {/* Sticky nav — outside <header> so sticky is not clipped by the header box */}
-      <div className="sticky top-0 z-50 w-full self-start border-t-[3px] border-[#f59e0b] bg-[#0b2239] shadow-[0_6px_18px_rgba(11,34,57,0.35)]">
+      <div ref={sentinelRef} aria-hidden="true" className="h-0 w-full" />
+      {stuck && <div aria-hidden="true" style={{ height: navH }} className="w-full" />}
+      {/* Sticky nav — fixed once scrolled past (see sentinel above) */}
+      <div
+        ref={navRef}
+        className={`${stuck ? "fixed left-0 right-0 top-0" : "relative"} z-50 w-full border-t-[3px] border-[#f59e0b] bg-[#0b2239] shadow-[0_6px_18px_rgba(11,34,57,0.35)]`}
+      >
         {/* Desktop nav */}
         <nav aria-label="প্রধান মেনু" className="mx-auto hidden max-w-[1280px] items-stretch px-4 sm:px-6 lg:flex">
           <Link
