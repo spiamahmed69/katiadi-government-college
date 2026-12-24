@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import InnerHero, { SectionHead, PlaceholderBox, JsonLd, breadcrumbJsonLd } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "অধ্যক্ষের বার্তা | কটিয়াদী সরকারি কলেজ",
   description: "কটিয়াদী সরকারি কলেজের ভারপ্রাপ্ত অধ্যক্ষ মোঃ হারুন আর রশিদের বার্তা।",
-  alternates: { canonical: "https://katiadi-government-college.vercel.app/about/principal" },
-  openGraph: {
-    title: "অধ্যক্ষের বার্তা | কটিয়াদী সরকারি কলেজ",
-    description: "কটিয়াদী সরকারি কলেজের ভারপ্রাপ্ত অধ্যক্ষ মোঃ হারুন আর রশিদের বার্তা।",
-    url: "https://katiadi-government-college.vercel.app/about/principal",
-  },
-};
+  path: "/about/principal",
+});
 
 export default function Page() {
   return (
@@ -32,19 +28,19 @@ export default function Page() {
       <SectionHead eyebrow="About the Principal" title="ভারপ্রাপ্ত অধ্যক্ষ সম্পর্কে" />
 <div className="grid gap-4 md:grid-cols-2">
         <div className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0]">
-          <h3 className="font-extrabold text-[#0f2a5a]">নাম</h3>
+          <h3 className="font-extrabold text-[#12314e]">নাম</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">মোঃ হারুন আর রশিদ</p>
         </div>
         <div className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0]">
-          <h3 className="font-extrabold text-[#0f2a5a]">পদবি</h3>
+          <h3 className="font-extrabold text-[#12314e]">পদবি</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">ভারপ্রাপ্ত অধ্যক্ষ ও সহকারী অধ্যাপক (নন-ক্যাডার)</p>
         </div>
         <div className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0]">
-          <h3 className="font-extrabold text-[#0f2a5a]">বিভাগ</h3>
+          <h3 className="font-extrabold text-[#12314e]">বিভাগ</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">হিসাববিজ্ঞান বিভাগ</p>
         </div>
         <div className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-[#e2e8f0]">
-          <h3 className="font-extrabold text-[#0f2a5a]">তথ্যসূত্র</h3>
+          <h3 className="font-extrabold text-[#12314e]">তথ্যসূত্র</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">কলেজের সরকারি নোটিশ নং ২৫২ (০২/১১/২০২৬) ও নং ২৬০ (১৬/১১/২০২৬) অনুযায়ী।</p>
         </div>
       </div>
